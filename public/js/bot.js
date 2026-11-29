@@ -21,7 +21,12 @@ export class Bot {
     let numItems = this.botMemory.itemList.length;
     let thought = "";
 
-    if (numItems == 1) {
+    if (numItems == 0) {
+      thought =
+        Math.random() < 0.5
+          ? "Are you travelling with an empty backpack?"
+          : "I once travelled with just a screw and a bolt... I still had more items than you!";
+    } else if (numItems == 1) {
       thought =
         Math.random() < 0.5
           ? "Wow, that ought to be a big trip your making, one item only?"
